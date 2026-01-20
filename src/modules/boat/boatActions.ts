@@ -20,11 +20,11 @@ const edit: RequestHandler = async (req, res, next) => {
   try {
     const boat = {
       id: Number(req.params.id),
-      coord_x: Number(req.body.coord_x),
-      coord_y: Number(req.body.coord_y),
+      coord_x: req.body.coord_x,
+      coord_y: req.body.coord_y,
     };
-    console.log(boat);
     const affectedRows = await boatRepository.update(boat);
+    console.log(boat);
 
     if (affectedRows === 0) {
       res.sendStatus(404);

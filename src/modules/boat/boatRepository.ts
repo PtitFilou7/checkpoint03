@@ -1,3 +1,4 @@
+import type { ResultSetHeader } from "mysql2";
 import databaseClient from "../../../database/client";
 
 import type { Result, Rows } from "../../../database/client";
@@ -21,11 +22,11 @@ class BoatRepository {
   }
 
   async update(boatToUpdate: Partial<Boat>) {
-    const [result] = await databaseClient.query<Result>(
-      "update category set name = ? where id = ?",
-      [boatToUpdate.name, boatToUpdate.id],
+    const [result] = await databaseClient.query<ResultSetHeader>(
+      "update boat set coord_x = ?, coord_y = ? where id = ?",
+      [boatToUpdate.coord_x, boatToUpdate.coord_y, boatToUpdate.id],
     );
-    return 0;
+    return result.affectedRows;
   }
 }
 
