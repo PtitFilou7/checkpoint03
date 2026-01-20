@@ -10,6 +10,10 @@ import boatActions from "./modules/boat/boatActions";
 
 router.get("/api/boats", boatActions.browse);
 
+import tilesActions from "./modules/tile/tileActions";
+
+router.get("/api/tiles/", tilesActions.browse);
+
 import gameActions from "./modules/game/gameActions";
 
 router.post("/api/games", gameActions.add);
