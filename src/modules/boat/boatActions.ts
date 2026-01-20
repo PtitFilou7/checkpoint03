@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 
 import boatRepository from "./boatRepository";
+import tileRepository from "../tile/tileRepository";
 
 const browse: RequestHandler = async (req, res, next) => {
   try {
@@ -16,7 +17,23 @@ const browse: RequestHandler = async (req, res, next) => {
 };
 
 const edit: RequestHandler = async (req, res, next) => {
-  // your code here
+  try {
+    const boat = {
+      id: Number(req.params.id),
+      coord_x: Number(req.body.coord_x),
+      coord_y: Number(req.body.coord_y),
+    };
+    console.log(boat);
+    const affectedRows = await boatRepository.update(boat);
+
+    if (affectedRows === 0) {
+      res.sendStatus(404);
+    } else {
+      res.sendStatus(204);
+    }
+  } catch (err) {
+    next(err);
+  }
 };
 
 export default {

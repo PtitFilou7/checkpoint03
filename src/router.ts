@@ -9,10 +9,11 @@ const router = express.Router();
 import boatActions from "./modules/boat/boatActions";
 
 router.get("/api/boats", boatActions.browse);
+router.put("/api/boat/:id", boatActions.edit);
 
-import tilesActions from "./modules/tile/tileActions";
+import tileActions from "./modules/tile/tileActions";
 
-router.get("/api/tiles/", tilesActions.browse);
+router.get("/api/tiles/", tileActions.browse);
 
 import gameActions from "./modules/game/gameActions";
 

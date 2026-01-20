@@ -21,7 +21,10 @@ class BoatRepository {
   }
 
   async update(boatToUpdate: Partial<Boat>) {
-    // your code here
+    const [result] = await databaseClient.query<Result>(
+      "update category set name = ? where id = ?",
+      [boatToUpdate.name, boatToUpdate.id],
+    );
     return 0;
   }
 }
